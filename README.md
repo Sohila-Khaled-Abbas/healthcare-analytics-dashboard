@@ -1,137 +1,109 @@
+<div align="center">
 
-# Healthcare Analytics Dashboard 🏥
+# Healthcare Analytics Dashboard
 
-## Overview
+**A Power BI analysis of inpatient and outpatient waiting-list activity, specialty mix, age profiles, and waiting-time bands across 2018–2021.**
 
-The **Healthcare Analytics Dashboard** is an interactive Power BI project designed to provide actionable insights into hospital operations. It focuses on analyzing **inpatient** and **outpatient** data over a span of four years (2018-2021), combined with specialty mapping to track resource utilization and patient trends.
+![Power BI](https://img.shields.io/badge/Power%20BI-Report-F2C811?style=for-the-badge&logo=powerbi&logoColor=111111)
+![Data](https://img.shields.io/badge/Data-CSV-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+![Years](https://img.shields.io/badge/Coverage-2018%E2%80%932021-5B6B8C?style=for-the-badge)
+![License](https://img.shields.io/github/license/Sohila-Khaled-Abbas/healthcare-analytics-dashboard?style=for-the-badge)
 
----
+[Open the Power BI file](pbix/Healthcare%20Analytics%20Project.pbix) · [Preview images](visualizations/) · [Repository](https://github.com/Sohila-Khaled-Abbas/healthcare-analytics-dashboard)
 
-## Dashboard Features
-
-### Summary Dashboard
-- High-level KPIs, such as **average wait time**, **service utilization**, and **patient counts**.
-- Comparison of trends across inpatient and outpatient services.
-
-### Detailed View
-- Breakdowns by **year**, **specialty**, and **patient demographics**.
-- Interactive visualizations with dynamic filtering for deeper insights.
-
-### Drilldown Tab
-- Granular insights into individual services or timeframes.
-- Enables users to drill through KPIs to view raw data trends.
+</div>
 
 ---
 
-## Repository Contents
+## Project overview
 
-| File/Folder Name            | Description                                                                 |
-|-----------------------------|-----------------------------------------------------------------------------|
-| `data/`                     | Contains inpatient, outpatient, and specialty mapping data.                |
-| `visualizations/`           | Screenshots of the dashboard’s key views.                                  |
-| `pbix/`                     | Power BI file for the Healthcare Analytics Dashboard.                      |
-| `README.md`                 | Project overview and instructions.                                         |
-| `LICENSE`                   | License for the project.                                                   |
+This project explores hospital waiting-list records for inpatient and outpatient services. The report brings together four annual data extracts (2018–2021) and a specialty mapping file to make waiting-list activity easier to compare across service types, specialties, age profiles, and waiting-time bands.
 
-### Data Structure
+The repository contains the Power BI report, the source CSV extracts, and exported report screenshots. The analysis is descriptive: it summarizes the supplied records and does not establish causes of waiting-list changes or evaluate clinical outcomes.
 
-#### **`data/inpatients/`**
-- Contains inpatient data for each year:
-  - `2018.csv`: Inpatient records for 2018.
-  - `2019.csv`: Inpatient records for 2019.
-  - `2020.csv`: Inpatient records for 2020.
-  - `2021.csv`: Inpatient records for 2021.
+## Analytical scope
 
-#### **`data/outpatients/`**
-- Contains outpatient data for each year:
-  - `2018.csv`: Outpatient records for 2018.
-  - `2019.csv`: Outpatient records for 2019.
-  - `2020.csv`: Outpatient records for 2020.
-  - `2021.csv`: Outpatient records for 2021.
+| Area | What the data supports |
+| --- | --- |
+| Service type | Separate inpatient and outpatient views |
+| Time coverage | Annual source extracts from 2018 through 2021 |
+| Specialty | Specialty-level comparisons and specialty grouping |
+| Age profile | Adult/child and age-band breakdowns |
+| Waiting time | Distribution across the supplied waiting-time bands |
+| Volume | Record totals using the source `Total` field |
 
-#### **`data/mapping-specialty.csv`**
-- Maps patient specialties to associated departments, facilitating analysis of trends by specialty.
+## Data model and source files
 
----
+The source files are organized by service type and year.
 
-## Screenshots
-
-### **1. Summary Dashboard**
-![Summary Dashboard](visualizations/summary-dashboard.png)
-
-### **2. Detailed View**
-![Detailed View](visualizations/detailed-view.png)
-
-### **3. Drilldown Tab**
-![Drilldown Tab](visualizations/drilldown-tab.png)
-
----
-
-## Key Metrics and DAX Formulas
-
-### 1. Total Patients
-```dax
-Total Patients = COUNT(Patients[PatientID])
+```text
+healthcare-analytics-dashboard/
+├── data/
+│   ├── Inpatients/
+│   │   ├── 2018.csv
+│   │   ├── 2019.csv
+│   │   ├── 2020.csv
+│   │   └── 2021.csv
+│   ├── Outpatients/
+│   │   ├── 2018.csv
+│   │   ├── 2019.csv
+│   │   ├── 2020.csv
+│   │   └── 2021.csv
+│   └── Mapping_Specialty.csv
+├── pbix/
+│   └── Healthcare Analytics Project.pbix
+├── visualizations/
+│   ├── summary-dashboard.png
+│   ├── detailed-view.png
+│   └── drilldown-tab.png
+├── LICENSE
+└── README.md
 ```
 
-### 2. Average Wait Time
-```dax
-Avg Wait Time = AVERAGE(Appointments[Wait Time (Days)])
-```
+### Source fields
 
-### 3. Specialty Utilization
-```dax
-Specialty Utilization = 
-CALCULATE(
-    COUNT(Appointments[Specialty]),
-    FILTER(Appointments, Appointments[Completed] = TRUE)
-)
-```
+The 2018 inpatient extract includes fields such as `Archive_Date`, `Specialty_HIPE`, `Specialty_Name`, `Case_Type`, `Adult_Child`, `Age_Profile`, `Time_Bands`, and `Total`.
 
----
+The outpatient extract includes `Archive_Date`, `Specialty_HIPE`, `Speciality`, `Adult_Child`, `Age_Profile`, `Time_Bands`, and `Total`. The specialty mapping file maps specialty names to specialty groups.
 
-## How to Use This Repository
+Field names differ slightly between the inpatient and outpatient extracts (for example, `Specialty_Name` versus `Speciality`). Preserve and account for those differences when reproducing the data preparation.
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/Sohila-Khaled-Abbas/healthcare-analytics-dashboard.git
-   ```
+## Report previews
 
-2. **Open the Power BI Dashboard**:
-   - Download the `Healthcare_Analytics_Dashboard.pbix` file from the `pbix/` folder.
-   - Open it using Power BI Desktop to explore or modify the dashboard.
+### Summary dashboard
 
-3. **Load the Data**:
-   - Import the inpatient, outpatient, and specialty mapping data from the `data/` folder into Power BI.
+![Summary dashboard](visualizations/summary-dashboard.png)
 
-4. **Explore Visualizations**:
-   - Screenshots of the dashboard are available in the `visualizations/` folder.
+### Detailed view
 
----
+![Detailed view](visualizations/detailed-view.png)
 
-## Future Improvements
+### Drilldown view
 
-- **Integrate Real-Time Data**:
-  - Enable live database connections for real-time analytics.
+![Drilldown view](visualizations/drilldown-tab.png)
 
-- **Predictive Analytics**:
-  - Implement machine learning models to forecast patient demand and wait times.
+## Open the report
 
-- **Enhanced Visualization**:
-  - Add additional drill-through pages for specific specialties or time periods.
+1. Clone or download this repository.
+2. Open `pbix/Healthcare Analytics Project.pbix` in Power BI Desktop.
+3. If Power BI requests a source location, reconnect the data queries to the matching CSV files under `data/`.
+4. Refresh the model and inspect the report pages, filters, and drilldown interactions.
 
----
+## Tools
+
+- **Power BI Desktop** — report authoring, modeling, and interactive visuals.
+- **Power Query** — source ingestion and data preparation within the report.
+- **DAX** — report calculations and measures.
+- **CSV** — annual inpatient/outpatient extracts and specialty mapping.
+
+## Interpretation and data-use notes
+
+- The reporting period represented by the committed files is 2018–2021; this is a historical dataset, not a live hospital feed.
+- `Total` is a source field. Interpret it according to the source data and the report's aggregation logic.
+- Waiting-time bands describe the categories present in the source extract; they should not be interpreted as individual patient-level elapsed-time measurements.
+- The repository does not claim that a real hospital achieved a particular improvement in waiting times, patient satisfaction, or service performance.
+- Treat the report as an analytical and visualization case study, not as a clinical decision-support tool.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-## About Me
-
-👋 I’m **Sohila Khaled Galal Abbas**, a passionate data analyst specializing in **Power BI** and **SQL**.  
-Let’s connect:  
-- **LinkedIn**: [linkedin.com/in/sohilakhaledabbas](https://www.linkedin.com/in/sohilakhaledabbas)  
-- **GitHub**: [github.com/Sohila-Khaled-Abbas](https://github.com/Sohila-Khaled-Abbas)
-
+See [LICENSE](LICENSE) for the terms that apply to this repository.
